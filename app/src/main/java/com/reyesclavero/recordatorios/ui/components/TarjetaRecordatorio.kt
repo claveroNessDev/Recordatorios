@@ -24,6 +24,7 @@ import com.reyesclavero.recordatorios.domain.model.EstadoRecordatorio
 import com.reyesclavero.recordatorios.domain.model.Prioridad
 import com.reyesclavero.recordatorios.domain.model.Recordatorio
 import java.time.format.DateTimeFormatter
+import com.reyesclavero.recordatorios.domain.model.EstadoSync
 
 private val formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
@@ -97,6 +98,21 @@ fun TarjetaRecordatorio(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+
+            // Estado de sincronización: solo se muestra si NO está sincronizado
+            when (recordatorio.estadoSync) {
+                EstadoSync.SINCRONIZADO -> Unit
+                EstadoSync.PENDIENTE, EstadoSync.PENDIENTE_ELIMINAR -> Text(
+                    text = "⏳ Pendiente de sincronizar",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.tertiary
+                )
+                EstadoSync.ERROR -> Text(
+                    text = "⚠ El servidor rechazó este cambio",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
 
             // Datos OPCIONALES: solo se muestran si existen (null safety)
             recordatorio.descripcion?.let {

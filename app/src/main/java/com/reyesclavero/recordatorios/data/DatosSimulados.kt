@@ -19,7 +19,7 @@ object DatosSimulados {
     // LIST: recordatorios en orden, de solo lectura
     val recordatorios: List<Recordatorio> = listOf(
         Recordatorio(
-            id = 1,
+            id = "sim-1",
             titulo = "Pedir hora al dentista",
             categoria = salud,
             prioridad = Prioridad.Alta,
@@ -28,7 +28,7 @@ object DatosSimulados {
             ubicacion = "Clínica dental"
         ),
         Recordatorio(
-            id = 2,
+            id = "sim-2",
             titulo = "Enviar informe semanal",
             categoria = trabajo,
             prioridad = Prioridad.Media,
@@ -36,7 +36,7 @@ object DatosSimulados {
             descripcion = "Incluir las métricas de la semana"
         ),
         Recordatorio(
-            id = 3,
+            id = "sim-3",
             titulo = "Comprar detergente",
             categoria = hogar,
             prioridad = Prioridad.Baja,
@@ -44,7 +44,7 @@ object DatosSimulados {
             // sin descripción, fecha ni ubicación: usan su valor por defecto (null)
         ),
         Recordatorio(
-            id = 4,
+            id = "sim-4",
             titulo = "Entregar Actividad 1",
             categoria = estudio,
             prioridad = Prioridad.Alta,
@@ -53,21 +53,21 @@ object DatosSimulados {
             fechaLimite = LocalDate.of(2026, 11, 18)
         ),
         Recordatorio(
-            id = 5,
+            id = "sim-5",
             titulo = "Renovar receta médica",
             categoria = Categoria(1, "Salud"),   // creada de nuevo: mismo contenido que "salud"
             prioridad = Prioridad.Media,
             estado = EstadoRecordatorio.Pospuesto(LocalDate.of(2026, 11, 25))
         ),
         Recordatorio(
-            id = 6,
+            id = "sim-6",
             titulo = "Pagar cuentas del mes",
             categoria = hogar,
             prioridad = Prioridad.Alta,
             estado = EstadoRecordatorio.Completado(LocalDate.of(2026, 11, 10))
         ),
         Recordatorio(
-            id = 7,
+            id = "sim-7",
             titulo = "Ok",   // inválido a propósito: menos de 3 caracteres
             categoria = trabajo,
             prioridad = Prioridad.Baja,

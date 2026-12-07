@@ -1,9 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.kotlin.serialization)   // ← nueva (aquí SIN apply false)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
 }
+
+// URL del servicio remoto: se lee de local.properties (archivo que NO se sube al repositorio).
+// Si no está definida, se usa la del servidor simulado visto desde el emulador.
+val propiedadesLocales = Properties().apply {
+    val archivo = rootProject.file("local.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
+}
+val urlBaseApi: String = propiedadesLocales.getProperty("api.baseUrl", "http://10.0.2.2:3000/")
 
 android {
     namespace = "com.reyesclavero.recordatorios"
@@ -19,6 +29,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Disponible en el código como BuildConfig.API_BASE_URL
+        buildConfigField("String", "API_BASE_URL", "\"$urlBaseApi\"")
     }
 
     buildTypes {
@@ -35,6 +48,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true          // ← necesario para generar BuildConfig
     }
 }
 
@@ -66,7 +80,6 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging.interceptor)
 
-
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
@@ -75,3 +88,4 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+

@@ -1,0 +1,10 @@
+# Archivo de configuración de EJEMPLO.
+# Copia estas líneas en tu local.properties (en la raíz del proyecto).
+# local.properties no se sube al repositorio porque contiene datos de cada equipo.
+
+# URL base del servicio remoto (con "/" al final).
+# Desde el emulador de Android, el computador anfitrión se ve como 10.0.2.2
+
+api.baseUrl=http://10.0.2.2:3000/
+
+# sdk.dir la completa Android Studio automáticamente al abrir el proyecto.

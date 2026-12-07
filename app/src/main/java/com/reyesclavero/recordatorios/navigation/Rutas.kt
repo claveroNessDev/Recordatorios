@@ -11,7 +11,7 @@ data object ListaRoute                                   // destino inicial, sin
 data object CrearRoute                                   // sin argumentos
 
 @Serializable
-data class DetalleRoute(val recordatorioId: Long)        // lleva SOLO el identificador
+data class DetalleRoute(val recordatorioId: String)        // UUID
 
 @Serializable
 data object AjustesRoute                                 // sin argumentos

@@ -2,22 +2,32 @@ package com.reyesclavero.recordatorios.domain.repository
 
 import com.reyesclavero.recordatorios.domain.model.Categoria
 import com.reyesclavero.recordatorios.domain.model.Recordatorio
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
 
-// QUÉ operaciones existen. No dice CÓMO se resuelven.
+// Resultado de un intento de sincronización (para informar al usuario)
+sealed interface ResultadoSincronizacion {
+    data class Exito(val enviados: Int, val recibidos: Int) : ResultadoSincronizacion
+    data class Fallo(val mensaje: String) : ResultadoSincronizacion   // sin conexión, timeout, error del servidor…
+    data object YaEnCurso : ResultadoSincronizacion                   // otra sincronización ya se está ejecutando
+}
+
+// QUÉ se puede hacer con los recordatorios. Las pantallas no saben si hay Room, red o ambos.
 interface RecordatorioRepository {
 
-    // Lista observable: cuando cambia (por ejemplo, al guardar), quien la observa se entera
-    val recordatorios: StateFlow<List<Recordatorio>>
+    // ---- LECTURAS: siempre desde la base local (fuente de verdad), como flujos observables ----
+    fun observarRecordatorios(): Flow<List<Recordatorio>>
+    fun observarPorId(id: String): Flow<Recordatorio?>
+    fun observarCantidadPendientes(): Flow<Int>
 
     // Opciones válidas para el formulario
     val categorias: List<Categoria>
 
-    // Carga inicial (puede tardar o fallar)
-    suspend fun cargar()
+    // ---- ESCRITURAS: se guardan localmente PRIMERO y quedan pendientes de enviar ----
+    suspend fun guardar(recordatorio: Recordatorio)
+    suspend fun cambiarCompletado(id: String, completado: Boolean)
+    suspend fun eliminar(id: String)
 
-    suspend fun obtenerPorId(id: Long): Recordatorio?
-
-    // Devuelve el recordatorio guardado, con su id asignado
-    suspend fun guardar(recordatorio: Recordatorio): Recordatorio
+    // ---- SINCRONIZACIÓN con el servicio remoto ----
+    suspend fun sincronizar(): ResultadoSincronizacion
 }
+

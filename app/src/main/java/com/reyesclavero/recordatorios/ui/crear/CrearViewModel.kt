@@ -17,7 +17,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.IOException
+import android.database.sqlite.SQLiteException
+import java.util.UUID
 
 class CrearViewModel(
     private val repositorio: RecordatorioRepository
@@ -59,7 +60,6 @@ class CrearViewModel(
 
     fun guardar() {
         val actual = _uiState.value
-        // Sin "!!": si falta algo, simplemente no guarda
         val categoria = actual.categoria ?: return
         val prioridad = actual.prioridad ?: return
         if (!actual.puedeGuardar) return
@@ -69,7 +69,7 @@ class CrearViewModel(
             try {
                 repositorio.guardar(
                     Recordatorio(
-                        id = 0,   // el repositorio asigna el id real
+                        id = UUID.randomUUID().toString(),   // ← el teléfono genera el id único
                         titulo = actual.titulo.trim(),
                         categoria = categoria,
                         prioridad = prioridad,
@@ -77,12 +77,13 @@ class CrearViewModel(
                         descripcion = actual.descripcion.trim().ifBlank { null }
                     )
                 )
+                // Ya quedó guardado en Room: el envío al servidor ocurre en segundo plano
                 _uiState.update { it.copy(guardando = false, guardadoExitoso = true) }
-            } catch (e: IOException) {
+            } catch (e: SQLiteException) {
                 _uiState.update {
                     it.copy(
                         guardando = false,
-                        errorGeneral = "No se pudo guardar el recordatorio. Revisa tu conexión e inténtalo de nuevo."
+                        errorGeneral = "No se pudo guardar el recordatorio en el teléfono. Inténtalo de nuevo."
                     )
                 }
             }
